@@ -1,0 +1,73 @@
+import pandas as pd # Creating a Series 
+data = pd.Series([10, 20, 30, 40, 50]) # Displaying the Series 
+print(data)
+
+
+import pandas as pd
+data = pd.Series([10, 20, 30, 40, 50])
+print("Index:") 
+print(data.index) 
+print("Values:") 
+print(data.values)
+
+
+import numpy as np
+import pandas as pd 
+arr = np.array([10, 20, 30, 40, 50])
+
+print("NumPy Array:")
+print(arr)
+
+s=pd.Series(arr)
+print("\nPandas Series:")
+print(s)
+
+print("\nComparison:")
+print(arr == s.values)
+
+
+
+marks = pd.Series([85, 90, 78], index=["Alice", "Bob", "Charlie"])
+
+print(marks)
+
+
+
+import pandas as pd 
+marks = pd.Series( [85, 90, 78, 92], index=["Maths", "Science", "English", "Computer"] )
+print("Science marks:", marks["Science"])
+print("First subject marks:", marks.iloc[0])
+
+
+
+import matplotlib.pyplot as plt
+
+subjects = ["Maths", "Science", "English", "Computer"] 
+marks = [85, 90, 78, 92]
+
+plt.bar(subjects, marks)
+plt.title("Student Marks")
+plt.xlabel("Subjects") 
+plt.ylabel("Marks") 
+plt.show()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
