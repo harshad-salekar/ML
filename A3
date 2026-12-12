@@ -1,0 +1,99 @@
+#ASSIGNMENT NO 3
+#Q1
+
+import pandas as pd
+data={'Name':['Alice','Bob','Charlie'],
+      'Age':[25,30,22],
+      'City':['New York','London','Paris']}
+df=pd.DataFrame(data)
+print(df)
+
+
+
+
+#Q2
+
+import pandas as pd
+data=[['Alice',25,'New york'],['Bob',30,'London'],['Charlie',22,'Paris']]
+df=pd.DataFrame(data,columns=['Name','Age','City'])
+print(df)
+
+
+#Q3
+
+import pandas as pd
+data=[{'Name':'Alice','Age':25,'City':'New York'},{'Name':'Bob','Age':30,'City':'London'},{'Name':'Charlie','Age':22,'City':'Paris'}]
+df=pd.DataFrame(data)
+print(df)
+
+
+#Q4
+
+import pandas as pd
+df=pd.read_csv("data.csv")
+print(df.head())
+
+
+
+#Q5
+
+import numpy as np
+import pandas as pd
+
+#I
+data=np.array([[1,2,3],[4,5,6],[9,7,3]])
+df_np=pd.DataFrame(data,columns=['ColA','ColB','ColC'])
+print(df_np)
+
+#II
+import pandas as pd
+df=pd.read_csv("data.csv")
+print(df.head())
+#III
+
+from sklearn.datasets import load_iris,load_digits,load_diabetes
+
+iris=load_iris()
+X_iris,y_iris=iris.data,iris.target
+print(iris.data[:5])
+
+
+digits=load_digits()
+X_digits,y_digits=digits.data,digits.target
+print(digits.data[:5])
+
+diabetes=load_diabetes()
+X_diabetes,y_diabetes=diabetes.data,diabetes.target 
+
+print(diabetes.data[:5])
+
+
+
+
+
+# from google.colab import files
+# import pandas as pd
+
+# # Upload file
+# uploaded = files.upload()
+
+# # Read CSV
+# df = pd.read_csv("data.csv")
+
+# # Display first 5 rows
+# print(df.head())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
