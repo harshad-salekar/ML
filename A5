@@ -1,0 +1,61 @@
+//a) Implement the Find-S algorithm on the data sets provided to you to induce hypotheses 
+from training data 
+
+# Find-S Algorithm
+
+data = [
+    ['Sunny', 'Warm', 'Normal', 'Strong', 'Warm', 'Same', 'Yes'],
+    ['Sunny', 'Warm', 'High', 'Strong', 'Warm', 'Same', 'Yes'],
+    ['Rainy', 'Cold', 'High', 'Strong', 'Warm', 'Change', 'No'],
+    ['Sunny', 'Warm', 'High', 'Strong', 'Cool', 'Change', 'Yes']
+]
+
+h = ['0', '0', '0', '0', '0', '0']
+
+for row in data:
+    if row[-1] == 'Yes':
+        for i in range(6):
+            if h[i] == '0':
+                h[i] = row[i]
+            elif h[i] != row[i]:
+                h[i] = '?'
+
+print("Final Hypothesis:", h)
+
+
+
+//b) Implement the Candidate Elimination (aka List-Then-Eliminate) algorithm on the data 
+sets provided to you to list of all possible hypotheses and eliminating the ones that do 
+not fit the training examples. 
+
+from itertools import product
+
+data = [
+    ['Sunny', 'Warm', 'Yes'],
+    ['Sunny', 'Cold', 'No'],
+    ['Rainy', 'Warm', 'No']
+]
+
+# All  hypotheses
+values = [['Sunny', 'Rainy'], ['Warm', 'Cold']]
+hypotheses = list(product(*values))
+
+# Eliminate wrong hypotheses
+for h in hypotheses.copy():
+    for x in data:
+        prediction = all(h[i] == x[i] for i in range(2))
+        if prediction != (x[-1] == 'Yes'):
+            hypotheses.remove(h)
+            break
+
+print("Possible Hypotheses:")
+for h in hypotheses:
+    print(h)
+
+
+
+
+
+
+
+
