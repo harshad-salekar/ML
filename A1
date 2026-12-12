@@ -1,0 +1,179 @@
+import math
+
+print(math.floor(3.4))    
+
+print(math.floor(-2.7)) 
+
+
+
+
+
+print(math.ceil(4.1)) 
+print(math.ceil(-3.7)) 
+
+
+print(math.sqrt(25)) 
+print(math.sqrt(20)) 
+
+
+
+
+import math
+
+print(math.isqrt(25))   
+print(math.isqrt(18))   
+print(math.isqrt(0))    
+
+
+
+print(math.gcd(48, 18)) 
+print(math.gcd(17, 5)) 
+
+
+
+
+import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]])
+print(a.ndim)
+print(a.shape)
+print(a.size)
+print(a.sum())
+print(a.mean())
+a.sort()
+print(a)
+print(np.sin(a))
+
+
+
+
+
+
+A = np.array([[2, 3],
+              [1, 4]])
+
+
+determinant = np.linalg.det(A)
+print(f"The determinant of the matrix is: {determinant}")
+
+eigenvalues, eigenvectors = np.linalg.eig(A)
+print(f"Eigenvalues: {eigenvalues}")
+print(f"Eigenvectors:\n{eigenvectors}")
+
+
+
+
+my_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+np_array = np.array(my_list)
+print("Original 1D NumPy Array:")
+print(np_array)
+print("Shape:", np_array.shape)
+print("\n")
+matrix_2d = np_array.reshape(3,4)
+print("Reshaped 3D Matrix:")
+print(matrix_2d)
+print("Shape:", matrix_2d.shape)
+matrix_3d = np_array.reshape(2, 2, 3)
+
+print("Reshaped 3D Matrix:")
+print(matrix_3d)
+print("Shape:", matrix_3d.shape)
+
+
+
+
+
+
+
+
+
+
+
+import numpy as np
+rng = np.random.default_rng(seed=42) 
+
+random_floats = rng.random(size=(2, 3))
+
+random_integers = rng.integers(low=1, high=11, size=(3, 3))
+
+
+normal_values = rng.normal(loc=0, scale=1, size=(2, 2))
+
+
+
+matrix_a = np.array([[1, 2, 3],
+[4, 5, 6],
+[7, 8, 9]])
+
+matrix_b = np.array([[9, 8, 7],
+[6, 5, 4],
+[3, 2, 1]])
+product = np.dot(matrix_a, matrix_b)
+
+product_at = matrix_a @ matrix_b
+
+transpose_a = matrix_a.T
+
+
+sum_matrices = matrix_a + matrix_b
+print(product)
+print(transpose_a)
+print(sum_matrices)
+
+
+
+
+
+
+
+
+
+
+
+
+import numpy as np
+from scipy import linalg
+
+matrix_A = np.array([[3, 1, 4],
+[1, 5, 9],
+[2, 6, 5]])
+
+determinant_A = linalg.det(matrix_A)
+print("Matrix A:")
+print(matrix_A)
+print("\nDeterminant of Matrix A:", determinant_A)
+
+
+
+
+import numpy as np
+from scipy.linalg import eig
+
+A = np.array([[2, 1],
+[1, 2]])
+
+eigenvalues, eigenvectors = eig(A)
+
+print("Eigenvalues:", eigenvalues)
+print("Eigenvectors:\n", eigenvectors)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
