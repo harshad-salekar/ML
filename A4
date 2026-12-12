@@ -1,0 +1,925 @@
+//a) Design and implement a neural network that acts as a AND classifier for binary input
+
+import numpy as np
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Input
+
+# AND gate input
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+
+# AND gate output
+y = np.array([0, 0, 0, 1])
+
+# Create Neural Network
+model = Sequential([
+    Input(shape=(2,)),
+    Dense(1, activation='sigmoid')
+])
+
+# Compile the model
+model.compile(
+    optimizer='adam',
+    loss='binary_crossentropy',
+    metrics=['accuracy']
+)
+
+# Train the model
+model.fit(X, y, epochs=500, verbose=0)
+
+# Predict
+predictions = model.predict(X, verbose=0)
+
+# Display results
+print("AND Gate Results:")
+print("-----------------")
+
+for i in range(len(X)):
+    probability = predictions[i][0]
+    output = 1 if probability >= 0.5 else 0
+
+    print(
+        "Input:", X[i],
+        "Actual:", y[i],
+        "Predicted:", output,
+        "Probability:", round(float(probability), 4)
+    )
+
+# Evaluate model
+loss, accuracy = model.evaluate(X, y, verbose=0)
+
+print("\nAccuracy:", round(accuracy * 100, 2), "%")
+
+
+
+
+b) Design and implement a neural network that acts as a OR classifier for binary input 
+
+import numpy as np
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Input
+
+# OR gate input
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+
+# OR gate output
+y = np.array([0, 1, 1, 1])
+
+# Create Neural Network
+model = Sequential([
+    Input(shape=(2,)),
+    Dense(1, activation='sigmoid')
+])
+
+# Compile the model
+model.compile(
+    optimizer='adam',
+    loss='binary_crossentropy',
+    metrics=['accuracy']
+)
+
+# Train the neural network
+model.fit(X, y, epochs=500, verbose=0)
+
+# Predict the output
+predictions = model.predict(X, verbose=0)
+
+# Display results
+print("OR Gate Results:")
+print("----------------")
+
+for i in range(len(X)):
+    probability = predictions[i][0]
+    output = 1 if probability >= 0.5 else 0
+
+    print(
+        "Input:", X[i],
+        "Actual:", y[i],
+        "Predicted:", output,
+        "Probability:", round(float(probability), 4)
+    )
+
+# Evaluate the model
+loss, accuracy = model.evaluate(X, y, verbose=0)
+
+print("\nAccuracy:", round(accuracy * 100, 2), "%")
+
+
+
+
+
+
+c) Design and implement a neural network that acts as a NAND classifier for binary input 
+
+import numpy as np
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Input
+
+# NAND gate input
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+
+# NAND gate output
+y = np.array([1, 1, 1, 0])
+
+# Create Neural Network
+model = Sequential([
+    Input(shape=(2,)),
+    Dense(1, activation='sigmoid')
+])
+
+# Compile the model
+model.compile(
+    optimizer='adam',
+    loss='binary_crossentropy',
+    metrics=['accuracy']
+)
+
+# Train the neural network
+model.fit(X, y, epochs=500, verbose=0)
+
+# Predict the output
+predictions = model.predict(X, verbose=0)
+
+# Display results
+print("NAND Gate Results:")
+print("------------------")
+
+for i in range(len(X)):
+    probability = predictions[i][0]
+    output = 1 if probability >= 0.5 else 0
+
+    print(
+        "Input:", X[i],
+        "Actual:", y[i],
+        "Predicted:", output,
+        "Probability:", round(float(probability), 4)
+    )
+
+# Evaluate the model
+loss, accuracy = model.evaluate(X, y, verbose=0)
+
+print("\nAccuracy:", round(accuracy * 100, 2), "%")
+
+
+//d) Design and implement a neural network that acts as a XOR classifier for binary input, 
+Comment on the inability of this NN to classify the i/p data 
+
+
+import numpy as np
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Input
+
+# XOR input
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+
+# XOR output
+y = np.array([0, 1, 1, 0])
+
+# Create a single-neuron neural network
+model = Sequential([
+    Input(shape=(2,)),
+    Dense(1, activation='sigmoid')
+])
+
+# Compile the model
+model.compile(
+    optimizer='adam',
+    loss='binary_crossentropy',
+    metrics=['accuracy']
+)
+
+# Train the model
+model.fit(X, y, epochs=500, verbose=0)
+
+# Predict
+predictions = model.predict(X, verbose=0)
+
+print("XOR Classification Results:")
+print("---------------------------")
+
+for i in range(len(X)):
+    probability = predictions[i][0]
+    output = 1 if probability >= 0.5 else 0
+
+    print(
+        "Input:", X[i],
+        "Actual:", y[i],
+        "Predicted:", output,
+        "Probability:", round(float(probability), 4)
+    )
+
+# Evaluate
+loss, accuracy = model.evaluate(X, y, verbose=0)
+
+print("\nAccuracy:", round(accuracy * 100, 2), "%")
+
+
+
+
+//e) Design and implement a sequential, dense neural network that acts as a classifier for 
+the Iris dataset, tune your neural network with different hyperparameter values for 
+learning rate, architecture and epochs 
+
+import numpy as np
+import tensorflow as tf
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Input
+from tensorflow.keras.optimizers import Adam
+
+
+
+iris = load_iris()
+
+X = iris.data
+y = iris.target
+
+print("Dataset Shape:", X.shape)
+print("Target Shape:", y.shape)
+print("Classes:", iris.target_names)
+
+
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+
+
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+
+
+
+def create_model(learning_rate, architecture):
+
+    model = Sequential()
+
+    # Input layer
+    model.add(Input(shape=(4,)))
+
+    # Hidden layers
+    for neurons in architecture:
+        model.add(Dense(neurons, activation="relu"))
+
+    # Output layer - 3 Iris classes
+    model.add(Dense(3, activation="softmax"))
+
+    # Optimizer
+    optimizer = Adam(learning_rate=learning_rate)
+
+    # Compile model
+    model.compile(
+        optimizer=optimizer,
+        loss="sparse_categorical_crossentropy",
+        metrics=["accuracy"]
+    )
+
+    return model
+
+
+
+
+learning_rates = [0.001, 0.01]
+architectures = [
+    [8],
+    [16, 8],
+    [32, 16, 8]
+]
+epochs_list = [50, 100]
+
+
+
+best_accuracy = 0
+best_parameters = None
+
+print("\nHyperparameter Tuning Results")
+print("--------------------------------")
+
+for lr in learning_rates:
+
+    for architecture in architectures:
+
+        for epochs in epochs_list:
+
+            # Create model
+            model = create_model(
+                learning_rate=lr,
+                architecture=architecture
+            )
+
+            # Train model
+            model.fit(
+                X_train,
+                y_train,
+                epochs=epochs,
+                batch_size=16,
+                verbose=0
+            )
+
+            # Evaluate model
+            loss, accuracy = model.evaluate(
+                X_test,
+                y_test,
+                verbose=0
+            )
+
+            print(
+                "Learning Rate:", lr,
+                "| Architecture:", architecture,
+                "| Epochs:", epochs,
+                "| Accuracy:", round(accuracy * 100, 2), "%"
+            )
+
+            # Store best model parameters
+            if accuracy > best_accuracy:
+
+                best_accuracy = accuracy
+
+                best_parameters = {
+                    "learning_rate": lr,
+                    "architecture": architecture,
+                    "epochs": epochs
+                }
+
+
+
+print("\nBest Hyperparameters")
+print("---------------------")
+
+print("Learning Rate:",
+      best_parameters["learning_rate"])
+
+print("Architecture:",
+      best_parameters["architecture"])
+
+print("Epochs:",
+      best_parameters["epochs"])
+
+print("Best Test Accuracy:",
+      round(best_accuracy * 100, 2), "%")
+
+
+
+
+final_model = create_model(
+    learning_rate=best_parameters["learning_rate"],
+    architecture=best_parameters["architecture"]
+)
+
+final_model.fit(
+    X_train,
+    y_train,
+    epochs=best_parameters["epochs"],
+    batch_size=16,
+    verbose=0
+)
+
+
+
+
+predictions = final_model.predict(
+    X_test,
+    verbose=0
+)
+
+predicted_classes = np.argmax(
+    predictions,
+    axis=1
+)
+
+
+
+
+print("\nSample Predictions")
+print("-------------------")
+
+for i in range(10):
+
+    print(
+        "Actual:",
+        iris.target_names[y_test[i]],
+        "| Predicted:",
+        iris.target_names[predicted_classes[i]]
+    )
+
+
+
+
+//f) Design and implement a sequential, dense neural network that acts as a classifier for 
+the diabetes dataset provided to you in class, tune your neural network with different 
+hyperparameter values for learning rate, architecture and epochs.
+
+
+
+
+
+import numpy as np
+import tensorflow as tf
+
+from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Input
+from tensorflow.keras.optimizers import Adam
+
+
+
+
+diabetes = load_diabetes()
+
+X = diabetes.data
+y = diabetes.target
+
+print("Dataset Shape:", X.shape)
+print("Target Shape:", y.shape)
+
+
+
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+
+
+
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+
+
+
+def create_model(learning_rate, architecture):
+
+    model = Sequential()
+
+    # Input layer
+    model.add(Input(shape=(10,)))
+
+    # Hidden layers
+    for neurons in architecture:
+        model.add(Dense(neurons, activation="relu"))
+
+    # Output layer
+    # One neuron because diabetes target is continuous
+    model.add(Dense(1))
+
+    # Optimizer
+    optimizer = Adam(learning_rate=learning_rate)
+
+    # Compile
+    model.compile(
+        optimizer=optimizer,
+        loss="mean_squared_error",
+        metrics=["mae"]
+    )
+
+    return model
+
+
+
+
+learning_rates = [0.001, 0.01]
+
+architectures = [
+    [8],
+    [16, 8],
+    [32, 16, 8]
+]
+
+epochs_list = [50, 100]
+
+
+
+best_mae = float("inf")
+best_parameters = None
+
+print("\nHyperparameter Tuning Results")
+print("--------------------------------")
+
+for lr in learning_rates:
+
+    for architecture in architectures:
+
+        for epochs in epochs_list:
+
+            # Create model
+            model = create_model(
+                learning_rate=lr,
+                architecture=architecture
+            )
+
+            # Train model
+            model.fit(
+                X_train,
+                y_train,
+                epochs=epochs,
+                batch_size=16,
+                verbose=0
+            )
+
+            # Evaluate model
+            loss, mae = model.evaluate(
+                X_test,
+                y_test,
+                verbose=0
+            )
+
+            print(
+                "Learning Rate:", lr,
+                "| Architecture:", architecture,
+                "| Epochs:", epochs,
+                "| MAE:", round(mae, 2)
+            )
+
+            # Select model with lowest MAE
+            if mae < best_mae:
+
+                best_mae = mae
+
+                best_parameters = {
+                    "learning_rate": lr,
+                    "architecture": architecture,
+                    "epochs": epochs
+                }
+
+
+
+print("\nBest Hyperparameters")
+print("---------------------")
+
+print(
+    "Learning Rate:",
+    best_parameters["learning_rate"]
+)
+
+print(
+    "Architecture:",
+    best_parameters["architecture"]
+)
+
+print(
+    "Epochs:",
+    best_parameters["epochs"]
+)
+
+print(
+    "Best Test MAE:",
+    round(best_mae, 2)
+)
+
+
+
+final_model = create_model(
+    learning_rate=best_parameters["learning_rate"],
+    architecture=best_parameters["architecture"]
+)
+
+final_model.fit(
+    X_train,
+    y_train,
+    epochs=best_parameters["epochs"],
+    batch_size=16,
+    verbose=0
+)
+
+
+
+
+predictions = final_model.predict(
+    X_test,
+    verbose=0
+)
+
+print("\nSample Predictions")
+print("-------------------")
+
+for i in range(10):
+
+    print(
+        "Actual:",
+        round(float(y_test[i]), 2),
+        "| Predicted:",
+        round(float(predictions[i][0]), 2)
+    )
+
+
+
+
+loss, mae = final_model.evaluate(
+    X_test,
+    y_test,
+    verbose=0
+)
+
+print("\nFinal Model Performance")
+print("------------------------")
+print("Test Loss:", round(loss, 2))
+print("Test MAE:", round(mae, 2))
+
+
+
+
+
+//g)  Design and implement a sequential, dense neural network that acts as a classifier for 
+the heart dataset provided in class, tune your neural network with different 
+hyperparameter values for learning rate, architecture and epochs.
+
+
+import pandas as pd
+import numpy as np
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Input
+from tensorflow.keras.optimizers import Adam
+
+
+-
+
+df = pd.read_csv("heart.csv")
+
+print("Dataset:")
+print(df.head())
+
+print("\nDataset Shape:", df.shape)
+
+print("\nColumn Names:")
+print(df.columns.tolist())
+
+
+
+X = df.drop("target", axis=1)
+y = df["target"]
+
+
+
+
+X = X.fillna(X.mean(numeric_only=True))
+
+# Convert categorical columns if present
+X = pd.get_dummies(X, drop_first=True)
+
+# Convert Boolean columns to integers
+X = X.astype(float)
+
+
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+
+
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+
+
+def create_model(learning_rate, architecture):
+
+    model = Sequential()
+
+    # Input layer
+    model.add(Input(shape=(X_train.shape[1],)))
+
+    # Hidden layers
+    for neurons in architecture:
+        model.add(Dense(neurons, activation="relu"))
+
+    # Output layer
+    model.add(Dense(1, activation="sigmoid"))
+
+    # Optimizer
+    optimizer = Adam(learning_rate=learning_rate)
+
+    # Compile model
+    model.compile(
+        optimizer=optimizer,
+        loss="binary_crossentropy",
+        metrics=["accuracy"]
+    )
+
+    return model
+
+
+
+learning_rates = [0.001, 0.01]
+
+architectures = [
+    [8],
+    [16, 8],
+    [32, 16, 8]
+]
+
+epochs_list = [50, 100]
+
+
+
+best_accuracy = 0
+best_parameters = None
+
+print("\nHyperparameter Tuning Results")
+print("--------------------------------")
+
+for lr in learning_rates:
+
+    for architecture in architectures:
+
+        for epochs in epochs_list:
+
+            # Create model
+            model = create_model(
+                learning_rate=lr,
+                architecture=architecture
+            )
+
+            # Train model
+            model.fit(
+                X_train,
+                y_train,
+                epochs=epochs,
+                batch_size=16,
+                verbose=0
+            )
+
+            # Evaluate model
+            loss, accuracy = model.evaluate(
+                X_test,
+                y_test,
+                verbose=0
+            )
+
+            print(
+                "Learning Rate:", lr,
+                "| Architecture:", architecture,
+                "| Epochs:", epochs,
+                "| Accuracy:",
+                round(accuracy * 100, 2),
+                "%"
+            )
+
+            # Store best parameters
+            if accuracy > best_accuracy:
+
+                best_accuracy = accuracy
+
+                best_parameters = {
+                    "learning_rate": lr,
+                    "architecture": architecture,
+                    "epochs": epochs
+                }
+
+
+
+print("\nBest Hyperparameters")
+print("---------------------")
+
+print(
+    "Learning Rate:",
+    best_parameters["learning_rate"]
+)
+
+print(
+    "Architecture:",
+    best_parameters["architecture"]
+)
+
+print(
+    "Epochs:",
+    best_parameters["epochs"]
+)
+
+print(
+    "Best Test Accuracy:",
+    round(best_accuracy * 100, 2),
+    "%"
+)
+
+
+
+
+final_model = create_model(
+    learning_rate=best_parameters["learning_rate"],
+    architecture=best_parameters["architecture"]
+)
+
+final_model.fit(
+    X_train,
+    y_train,
+    epochs=best_parameters["epochs"],
+    batch_size=16,
+    verbose=0
+)
+
+
+
+predictions = final_model.predict(
+    X_test,
+    verbose=0
+)
+
+predicted_classes = (
+    predictions >= 0.5
+).astype(int)
+
+
+
+
+print("\nSample Predictions")
+print("-------------------")
+
+for i in range(min(10, len(X_test))):
+
+    print(
+        "Actual:",
+        int(y_test.iloc[i]),
+        "| Predicted:",
+        int(predicted_classes[i][0])
+    )
+
+
+
+
+loss, accuracy = final_model.evaluate(
+    X_test,
+    y_test,
+    verbose=0
+)
+
+print("\nFinal Model Performance")
+print("------------------------")
+
+print("Test Loss:", round(loss, 4))
+
+print(
+    "Test Accuracy:",
+    round(accuracy * 100, 2),
+    "%"
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
